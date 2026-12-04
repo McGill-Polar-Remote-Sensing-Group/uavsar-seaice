@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# data products
+*.h5
+*.tif
+*.tiff
+*.ovr
+*.aux.xml
+!tests/data/*

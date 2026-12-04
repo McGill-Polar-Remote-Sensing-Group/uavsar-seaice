@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "uavsar-seaice: L- and S-band UAVSAR polarimetric processing for sea ice"
+version: 0.4.1
+license: MIT
+repository-code: "https://github.com/McGill-Polar-Remote-Sensing-Group/uavsar-seaice"
+authors:
+  - family-names: Mahboob
+    given-names: Maisha
+    affiliation: McGill University
+preferred-citation:
+  type: article
+  title: "Discrimination of Arctic Sea Ice Types From L- and S-Band Fully Polarimetric UAVSAR: A NISAR Baseline Study"
+  journal: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"
+  year: 2026
+  doi: "10.1109/JSTARS.2026.3754265"
+  authors:
+    - family-names: Mahboob
+      given-names: Maisha
+    - family-names: Mahmud
+      given-names: Mallik
+    - family-names: Nandan
+      given-names: Vishnu
+    - family-names: Howell
+      given-names: Stephen E. L.
+    - family-names: Brady
+      given-names: Mike
+    - family-names: Cabaj
+      given-names: Alex
+    - family-names: Dewan
+      given-names: Ashraf

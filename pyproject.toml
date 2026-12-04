@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uavsar-seaice"
+dynamic = ["version"]
+description = "L- and S-band UAVSAR / LS-ASAR polarimetric processing for Arctic sea ice (NISAR baseline)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Maisha Mahboob", email = "maisha.mahboob@mail.mcgill.ca" },
+  { name = "McGill Polar Remote Sensing Group" },
+]
+keywords = ["SAR", "polarimetry", "UAVSAR", "NISAR", "sea ice", "remote sensing", "L-band", "S-band"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "numpy>=1.22",
+  "scipy>=1.8",
+  "h5py>=3.6",
+  "rasterio>=1.3",
+  "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+uavsar-seaice = "uavsar_seaice.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/McGill-Polar-Remote-Sensing-Group/uavsar-seaice"
+Paper = "https://doi.org/10.1109/JSTARS.2026.3754265"
+
+[tool.setuptools.dynamic]
+version = { attr = "uavsar_seaice._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    # raised inside rasterio/affine, not by this package
+    "ignore:Use `@` matmul instead of `\\*` mul operator:PendingDeprecationWarning",
+    # several tests use an RSLC without a geolocation grid on purpose, to exercise the fallback
+    "ignore:.*missing \\['science/.SAR/RSLC/metadata/geolocationGrid:UserWarning",
+]
