@@ -1,16 +1,16 @@
 # uavsar-seaice
 
-Polarimetric processing of **L- and S-band UAVSAR / LS-ASAR** (NASA–ISRO airborne SAR) data for
-Arctic sea ice. It turns RSLC HDF5 and Level-2 GeoTIFF products into analysis-ready GeoTIFFs of the
-parameters used in:
+An open-source Python package for polarimetric processing of **L- and S-band UAVSAR / LS-ASAR** (NASA–ISRO airborne SAR) observations of Arctic sea ice.
+
+The package converts RSLC HDF5 and Level-2 GeoTIFF products into georeferenced, analysis-ready polarimetric parameters, with configurable radiometric calibration, incidence-angle normalization, speckle filtering, polarimetric decomposition and geocoding.
+
+The package was developed following research conducted at the McGill Polar Remote Sensing Group. It is intended as a standalone processing toolkit rather than an exact reproduction of the published study.
 
 > M. Mahboob, M. Mahmud, V. Nandan, S. E. L. Howell, M. Brady, A. Cabaj, A. Dewan,
 > "Discrimination of Arctic Sea Ice Types From L- and S-Band Fully Polarimetric UAVSAR: A NISAR
 > Baseline Study," *IEEE JSTARS*, 2026. doi:[10.1109/JSTARS.2026.3754265](https://doi.org/10.1109/JSTARS.2026.3754265)
 
-The data layout follows the NISAR RSLC specification, so the same code is intended as a starting
-point for NISAR L-/S-band sea-ice work.
-
+The package provides a foundation for future extensions to NISAR polarimetric sea-ice processing. Current support is focused on UAVSAR / LS-ASAR products.
 ## Install
 
 ```bash
@@ -60,7 +60,7 @@ involved, because those are incidence-normalized.
 
 ### Settings
 
-The defaults are the paper's settings and suit UAVSAR / LS-ASAR data. All can be changed:
+The default settings are configured for Arctic sea-ice applications using UAVSAR / LS-ASAR data. All settings are customizable.
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -86,7 +86,7 @@ uavsar-seaice scene <S-band folder> --season winter --crs 32607 -o out/winter_S
 
 ## What it produces
 
-| Source | Product | Eq. in paper |
+| Source | Product | Reference in associated publication |
 |---|---|---|
 | Level-2 MLGRD GeoTIFF (DN) | σ⁰ HH, HV, VV (dB): calibrated, incidence-normalized, speckle-filtered | (1), (2) |
 | σ⁰ (dB) | co-pol ratio VV/HH, cross-pol ratio HV/HH (dB) | Table II |
@@ -160,9 +160,7 @@ By default only HH and VV are normalized, as in the paper. The paper additionall
 parameter to 35° with an empirical within-class slope (Eq. 3). That step needs ice-type ROIs, so it
 belongs to the analysis rather than this processing package.
 
-**Speckle filter.** Lee-type adaptive (MMSE) filter on *linear* σ⁰, 5×5 window,
-σᵥ = 0.10 (L) / 0.05 (S) (ENL ≈ 1/σᵥ²). The paper calls this "Lee-Sigma". It does not do the
-sigma-range pixel selection of Lee et al. (2009).
+**Speckle filter**. Lee-type adaptive (MMSE) filter on _linear_ σ⁰, 5×5 window, σᵥ = 0.10 (L) / 0.05 (S) (ENL ≈ 1/σᵥ²). This implementation does not use the sigma-range pixel selection of Lee et al. (2009).
 
 **RSLC calibration.** The RSLC LUT `calibrationInformation/geometry/sigma0` stores K **in dB**
 (42 dB in every scene checked). Powers are scaled by `10^(−K/10)`. No sin θ or noise term is applied
