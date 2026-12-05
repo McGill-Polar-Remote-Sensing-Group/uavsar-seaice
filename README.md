@@ -1,4 +1,5 @@
 # uavsar-seaice
+[![Related IEEE JSTARS paper](https://img.shields.io/badge/Related%20paper-IEEE%20JSTARS-00629B)](https://doi.org/10.1109/JSTARS.2026.3754265)
 
 An open-source Python package for polarimetric processing of **L- and S-band UAVSAR / LS-ASAR** (NASA–ISRO airborne SAR) observations of Arctic sea ice.
 
